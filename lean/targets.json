@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-175929-BD7F-TomonMultiSliceProbability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For positive even $k$, put $m=2^{k/2}$ and $n=m^k$. For a fixed vertex subset $I$ in the random permutation construction, the probability that $I$ is independent is at most $2^{-k|I|}(1+|I|m/n)^{kn/m}$.",
+          "title": "Independence probability across nested permutation slices",
+          "value": "The bound controls a fixed set across the full construction with conditional independence at each level."
+        },
+        "zh": {
+          "statement": "设 $k$ 是正偶数，$m=2^{k/2}$ 且 $n=m^k$。在论文的随机排列构造中，固定顶点子集 $I$ 为独立集的概率至多为 $2^{-k|I|}(1+|I|m/n)^{kn/m}$。",
+          "title": "嵌套排列切片中的独立集概率",
+          "value": "该界利用各层的条件独立性，控制固定集合在整个构造中的概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "István Tomon"
+        ],
+        "locator": "Section 2, Lemma 4, pages 4 and 5",
+        "path": "README.md",
+        "prior_credit": "Stated and proved by István Tomon in the cited edition.",
+        "revision": "5db2f33ddab733b814a2c77795a0bac3137a1365",
+        "sha256": "bb8872c266c5cbee25f88931d003af422ac7788696ffe6cd338cbfd098edb322"
+      },
+      "state": "preparing",
+      "target_digest": "0063e48ec4e801af73124d687d2e577457bac3083f84e0e2a482a5aced53e38d"
+    }
+  }
 }
