@@ -16,18 +16,25 @@ theorem all_card {S T : Type} [Fintype S] [Finite T] (P : S → T → Prop) :
       ∏ s, Nat.card {t : T // P s t} := by
   rw [Nat.card_congr (allEquiv P), Nat.card_pi]
 
+def prefixRestriction {T : Type} {j : ℕ} (f : Fin (j + 1) → T) : Fin j → T :=
+  fun i => f i.castSucc
+
+private theorem prefixRestriction_snoc {T : Type} {j : ℕ} (f : Fin j → T) (x : T) :
+    prefixRestriction (Fin.snoc (α := fun _ => T) f x) = f :=
+  @Fin.init_snoc j (fun _ => T) x f
+
 def PrefixGood {T : Type} (step : ∀ j, (Fin j → T) → T → Prop) :
     (j : ℕ) → (Fin j → T) → Prop
   | 0, _ => True
-  | j + 1, f => PrefixGood step j (Fin.init f) ∧ step j (Fin.init f) (f (Fin.last j))
+  | j + 1, f => PrefixGood step j (prefixRestriction f) ∧ step j (prefixRestriction f) (f (Fin.last j))
 
 private noncomputable def prefixStepEquiv {T : Type}
     (step : ∀ j, (Fin j → T) → T → Prop) (j : ℕ) :
     {f : Fin (j + 1) → T // PrefixGood step (j + 1) f} ≃
       Σ p : {f : Fin j → T // PrefixGood step j f}, {t : T // step j p.val t} where
-  toFun f := ⟨⟨Fin.init f.val, f.property.1⟩, ⟨f.val (Fin.last j), f.property.2⟩⟩
+  toFun f := ⟨⟨prefixRestriction f.val, f.property.1⟩, ⟨f.val (Fin.last j), f.property.2⟩⟩
   invFun p := ⟨Fin.snoc p.1.val p.2.val, by
-    simpa [PrefixGood] using And.intro p.1.property p.2.property⟩
+    simpa [PrefixGood, prefixRestriction_snoc] using And.intro p.1.property p.2.property⟩
   left_inv f := Subtype.ext (Fin.snoc_init_self f.val)
   right_inv p := by
     apply Sigma.subtype_ext

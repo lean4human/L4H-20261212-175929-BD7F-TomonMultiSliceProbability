@@ -26,7 +26,7 @@ private theorem prefixGood_of_global (I : Finset (Fin (m ^ k))) (hm : 0 < m)
   | zero => trivial
   | succ j ih =>
     have hj' : j < k := hj
-    have hinit : Fin.init (truncate seed hj) = truncate seed hj'.le := rfl
+    have hinit : prefixRestriction (truncate seed hj) = truncate seed hj'.le := rfl
     unfold PrefixGood
     rw [hinit]
     refine ⟨ih hj'.le, ⟨hj', ?_⟩⟩
