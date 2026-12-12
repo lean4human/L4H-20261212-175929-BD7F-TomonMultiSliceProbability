@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma 4. Let $I\\subset[n]$. The probability that $I$ is an independent set in $G$ is at most $2^{-|I|k}\\left(\\frac{|I|m}{n}+1\\right)^{kn/m}.$",
+      "id": "source-claim",
+      "lean_fragment": "∀ (k : ℕ), 0 < k → Even k →\n    let m := 2 ^ (k / 2)\n    let n := m ^ k\n    ∀ I : Finset (Fin n),\n      TomonUniformProbability (fun seed : TomonSample m k =>\n        TomonIsIndependent (TomonPermutationAdjacent (TomonSlicePermutation m k seed k)) I) ≤\n      (2 : ℝ) ^ (-((I.card * k : ℕ) : ℝ)) *\n        (((I.card * m : ℕ) : ℝ) / (n : ℝ) + 1) ^ (k * (n / m))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5db2f33ddab733b814a2c77795a0bac3137a1365",
+  "reading": {
+    "en": {
+      "contribution": "The estimate is specific to the multilevel construction. It multiplies probabilities conditioned on the preceding levels, then applies arithmetic-geometric mean over the slices.",
+      "credit": "István Tomon, Box-Delaunay graphs of large chromatic number, arXiv fixed edition, Section 2, Lemma 4, pages 4 and 5.",
+      "motivation": "The bound controls a fixed set across the full construction with conditional independence at each level.",
+      "statement": "For positive even $k$, put $m=2^{k/2}$ and $n=m^k$. For a fixed vertex subset $I$ in the random permutation construction, the probability that $I$ is independent is at most $2^{-k|I|}(1+|I|m/n)^{kn/m}$.",
+      "title": "Independence probability across nested permutation slices"
+    },
+    "zh": {
+      "contribution": "按原文命题给出可独立核验的 Lean 目标。",
+      "credit": "István Tomon，《Box-Delaunay graphs of large chromatic number》，arXiv 二零二六年九月第一版。第二节，引理四，第四至第五页。",
+      "motivation": "该界利用各层的条件独立性，控制固定集合在整个构造中的概率。",
+      "statement": "设 $k$ 是正偶数，$m=2^{k/2}$ 且 $n=m^k$。在论文的随机排列构造中，固定顶点子集 $I$ 为独立集的概率至多为 $2^{-k|I|}(1+|I|m/n)^{kn/m}$。",
+      "title": "嵌套排列切片中的独立集概率"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-175929-BD7F-TomonMultiSliceProbability",
+  "review_scope": {
+    "boundary_cases": "Positive even k implies m is at least two and n is nonzero. The construction invariants put each computed slice index and position rank in range. For empty I the bound is one.",
+    "correspondence": {
+      "conclusion": "For positive even $k$, put $m=2^{k/2}$ and $n=m^k$. For a fixed vertex subset $I$ in the random permutation construction, the probability that $I$ is independent is at most $2^{-k|I|}(1+|I|m/n)^{kn/m}$.",
+      "correspondence": "SlicePermutation starts at constant zero. It groups by the current interval block and preceding value, computes each position's rank in its slice, and appends the independently sampled gadget rank. The sample has one table per level and slice. The range invariant in the source gives exactly the prescribed slice and rank counts.",
+      "definitions": "Each level divides the positions into interval blocks. Inside a block a slice consists of positions with the same preceding value. Independently sampled binary gadgets supply the new low-order ranks on all slices.",
+      "hypotheses": "The finite domains and any asymptotic or level conditions are bound explicitly.",
+      "reviewer": "site-review-rABCDR_PQmtGEuJHaVHjVG96yiskTcgy8qvGsZLMBZg",
+      "scope": "The estimate is specific to the multilevel construction. It multiplies probabilities conditioned on the preceding levels, then applies arithmetic-geometric mean over the slices.",
+      "source_statement": "The quotation is from Section 2, Lemma 4, pages 4 and 5 of the fixed edition."
+    },
+    "dependencies": "The frozen file uses Mathlib, real arithmetic, finite functions and natural-number counts.",
+    "domains": "Each level divides the positions into interval blocks. Inside a block a slice consists of positions with the same preceding value. Independently sampled binary gadgets supply the new low-order ranks on all slices.",
+    "nonvacuity": "Finite label spaces include explicit points and permutations at each order. Uniform samples consist of all finite Boolean tables, including each constant table.",
+    "preparer": "site-publication-5db2f33ddab733b814a2c77795a0bac3137a1365",
+    "reviewer": "site-review-rABCDR_PQmtGEuJHaVHjVG96yiskTcgy8qvGsZLMBZg",
+    "source_sha256": "bb8872c266c5cbee25f88931d003af422ac7788696ffe6cd338cbfd098edb322",
+    "target_digest": "0063e48ec4e801af73124d687d2e577457bac3083f84e0e2a482a5aced53e38d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "István Tomon"
+    ],
+    "locator": "Section 2, Lemma 4, pages 4 and 5",
+    "path": "README.md",
+    "prior_credit": "Stated and proved by István Tomon in the cited edition.",
+    "revision": "5db2f33ddab733b814a2c77795a0bac3137a1365",
+    "sha256": "bb8872c266c5cbee25f88931d003af422ac7788696ffe6cd338cbfd098edb322"
+  },
+  "source_digest": "bb8872c266c5cbee25f88931d003af422ac7788696ffe6cd338cbfd098edb322",
+  "sources": {
+    "README.md": {
+      "sha256": "bb8872c266c5cbee25f88931d003af422ac7788696ffe6cd338cbfd098edb322"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef TomonIsIndependent {n : ℕ} (adj : Fin n → Fin n → Prop) (s : Finset (Fin n)) : Prop :=\n  ∀ i ∈ s, ∀ j ∈ s, ¬ adj i j\n\ndef TomonPermutationCover {n : ℕ} (π : Fin n → ℕ) (i j : Fin n) : Prop :=\n  i < j ∧ π i < π j ∧ ∀ a, i < a → a < j → ¬ (π i < π a ∧ π a < π j)\n\ndef TomonPermutationAdjacent {n : ℕ} (π : Fin n → ℕ) (i j : Fin n) : Prop :=\n  TomonPermutationCover π i j ∨ TomonPermutationCover π j i\n\n/-- The first class has smaller values. Both classes are ranked in descending order. -/\ndef TomonNoiseRank {m : ℕ} (label : Fin m → Bool) (i : Fin m) : ℕ :=\n  ((Finset.univ : Finset (Fin m)).filter fun a =>\n    (label a = false ∧ label i = true) ∨ (label a = label i ∧ i < a)).card\n\nnoncomputable def TomonUniformProbability {Ω : Type} [Fintype Ω] (event : Ω → Prop) : ℝ := by\n  classical\n  exact ((Finset.univ.filter event).card : ℝ) / (Fintype.card Ω : ℝ)\n\nabbrev TomonSample (m k : ℕ) := Fin k → Fin (m ^ k / m) → Fin m → Bool\n\n/-- One uniform rank assignment per slice at each level.\nIn a valid slice its rank is below the slice size. -/\ndef TomonSlicePermutation (m k : ℕ) (seed : TomonSample m k) :\n    ℕ → Fin (m ^ k) → ℕ\n  | 0, _ => 0\n  | level + 1, point => Id.run do\n      let previous := TomonSlicePermutation m k seed level\n      let block := point.val / m ^ (level + 1)\n      let tag := previous point\n      let slice := block * m ^ level + tag\n      let index := ((Finset.univ : Finset (Fin (m ^ k))).filter fun x =>\n        x < point ∧ x.val / m ^ (level + 1) = block ∧ previous x = tag).card\n      if hLevel : level < k then\n        if hSlice : slice < m ^ k / m then\n          if hIndex : index < m then\n            return m * tag + TomonNoiseRank (seed ⟨level, hLevel⟩ ⟨slice, hSlice⟩) ⟨index, hIndex⟩\n          else return 0\n        else return 0\n      else return 0\n\ndef TomonMultiSliceProbability : Prop :=\n  ∀ (k : ℕ), 0 < k → Even k →\n    let m := 2 ^ (k / 2)\n    let n := m ^ k\n    ∀ I : Finset (Fin n),\n      TomonUniformProbability (fun seed : TomonSample m k =>\n        TomonIsIndependent (TomonPermutationAdjacent (TomonSlicePermutation m k seed k)) I) ≤\n      (2 : ℝ) ^ (-((I.card * k : ℕ) : ℝ)) *\n        (((I.card * m : ℕ) : ℝ) / (n : ℝ) + 1) ^ (k * (n / m))\n\ndef wishpool_target_prop : Prop := TomonMultiSliceProbability\n",
+    "state": "preparing",
+    "target_digest": "0063e48ec4e801af73124d687d2e577457bac3083f84e0e2a482a5aced53e38d"
+  },
+  "target_id": "proposition"
+}
