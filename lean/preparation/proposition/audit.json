@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With the selected subset empty both the event probability and the stated bound are one. At the smallest allowed level count of two there are four positions.",
+      "clause": "source-claim",
+      "conclusion": "The upper bound multiplies one inverse power of two per selected point per level and raises the average slice bound to the number of slices across all levels.",
+      "definitions": "The block and previous rank encode the slice, and the counted preceding slice points supply its within-slice index. The formula appends the gadget rank as the low digit of the new value.",
+      "dependencies": "The Lean code uses finite Boolean function spaces, finite counts and real division and power. The paper estimates the probability by conditioning and arithmetic-geometric mean.",
+      "hypotheses": "A positive even level count makes the block base at least two. By induction each block carries every prior rank once per child block, so slice sizes and slot bounds in the recursive expression are valid.",
+      "nonvacuity": "At two levels there are two positions per slice, with two independently selectable gadgets each level. The full seed type is nonempty and each uniform sample has positive weight.",
+      "quantifiers": "The outer quantifier selects every positive even level count. For each such count, the probability is computed for any fixed subset of the full position set.",
+      "scope_and_credit": "Pages four and five derive Tomon's Lemma 4 for the permutation produced by this recursion. The target keeps the full independence event instead of assuming the result for individual slices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab406cbad636b59594acc02676dba30b2b190d3265f96975b54b8641f060498f",
+  "repository": "lean4human/L4H-20261212-175929-BD7F-TomonMultiSliceProbability",
+  "reviewer_operation": "site-review-rABCDR_PQmtGEuJHaVHjVG96yiskTcgy8qvGsZLMBZg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The outer quantifier selects every positive even level count. For each such count, the probability is computed for any fixed subset of the full position set. The block and previous rank encode the slice, and the counted preceding slice points supply its within-slice index. The formula appends the gadget rank as the low digit of the new value. A positive even level count makes the block base at least two. By induction each block carries every prior rank once per child block, so slice sizes and slot bounds in the recursive expression are valid. The upper bound multiplies one inverse power of two per selected point per level and raises the average slice bound to the number of slices across all levels. With the selected subset empty both the event probability and the stated bound are one. At the smallest allowed level count of two there are four positions. At two levels there are two positions per slice, with two independently selectable gadgets each level. The full seed type is nonempty and each uniform sample has positive weight. The Lean code uses finite Boolean function spaces, finite counts and real division and power. The paper estimates the probability by conditioning and arithmetic-geometric mean. Pages four and five derive Tomon's Lemma 4 for the permutation produced by this recursion. The target keeps the full independence event instead of assuming the result for individual slices.",
+  "source_digest": "bb8872c266c5cbee25f88931d003af422ac7788696ffe6cd338cbfd098edb322",
+  "target_id": "proposition"
+}
